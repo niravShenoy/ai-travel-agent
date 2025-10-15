@@ -14,7 +14,7 @@ class Seat(BaseModel):
     seat_number: str = Field(description="Seat number in flight")
 
 
-class SeatsSelection(BaseModel):
+class SeatSelection(BaseModel):
     seats: list[list[Seat]]
 
 

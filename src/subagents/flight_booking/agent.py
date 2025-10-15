@@ -17,7 +17,7 @@ payment_choice = Agent(
             description="""
                         Show all available modes of payment to the user
                         """,
-            instruction=prompt.FLIGHT_SEARCH_PROMPT,
+            instruction=prompt.PAYMENT_CHOICE_PROMPT,
             generate_content_config=types.json_response_config,
         )
 
@@ -27,11 +27,11 @@ process_payment = Agent(
             description="""
                         Performs payment based on users payment choice
                         """,
-            instruction=prompt.FLIGHT_SEARCH_PROMPT,
+            instruction=prompt.PROCESS_PAYMENT_PROMPT,
             generate_content_config=types.json_response_config,
         )
 
-flight_bookingagent = Agent(
+flight_booking_agent = Agent(
             name="flight_booking_agent",
             model=MODEL,
             description="""
