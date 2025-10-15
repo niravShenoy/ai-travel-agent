@@ -9,6 +9,8 @@ The agents collaborate to keep context across steps, call tools when needed, and
 
 ## Architecture and Agents
 
+<img width="826" height="351" alt="image" src="https://github.com/user-attachments/assets/ce96bd61-0610-4737-b0a6-43ef2d36b0f0" />
+
 - Root Orchestrator Agent (`src/agent.py`)
   - Coordinates the entire booking journey end-to-end
   - Maintains user context and routes tasks to the appropriate subagent
