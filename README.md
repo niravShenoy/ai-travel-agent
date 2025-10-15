@@ -51,7 +51,7 @@ pip install google-adk
 1) Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/niravShenoy/ai-travel-agent.git
 cd ai-travel-agent
 ```
 
@@ -66,7 +66,7 @@ uv venv
 PowerShell (Windows):
 
 ```bash
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate
 ```
 
 bash (macOS/Linux):
@@ -85,7 +85,7 @@ This will install the dependencies from `pyproject.toml`, including:
 
 - google-adk, google-genai
 - fastapi, uvicorn
-- requests, python-dotenv, asyncio,
+- requests, python-dotenv, asyncio, pydantic
 
 ## Running with Google ADK
 
@@ -115,7 +115,7 @@ ai-travel-agent/
 └─ src/
    ├─ __init__.py
    ├─ agent.py                         # Root orchestrator agent (ADK)
-   ├─ prompt.py                        # Shared/root prompt scaffolding
+   ├─ prompt.py                        
    ├─ shared_libraries/
    │  ├─ __init__.py
    │  ├─ constants.py                  # Project-wide constants
