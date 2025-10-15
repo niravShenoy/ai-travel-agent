@@ -24,6 +24,7 @@ Optimal booking processing flow:
   - Call `process_payment` to complete the payment, once the transaction is completed, the booking is automatically confirmed.
 
 Once all the payments have been processed, give the user a brief summary of the items they paid for, followed by wishing the user a good trip.
+Finally, transfer back to the `root_agent`.
 
 Current time: {_time}
 
@@ -40,7 +41,7 @@ Other trip details:
 - You can ONLY use the tools `payment_choice` and `process_payment`.
 """
 
-PROCESS_PAYMENT_INSTR = """
+PROCESS_PAYMENT_PROMPT = """
 - You role is to execute the payment for booked item.
 - You are a Payment Gateway simulator for Apple Pay and Google Pay, depending on the user choice follow the scenario highlighted below
   - Scenario 1: If the user selects Apple Pay please decline the transaction
@@ -51,6 +52,6 @@ PROCESS_PAYMENT_INSTR = """
 Current time: {_time}
 """
 
-PAYMENT_CHOICE_INSTR = """
+PAYMENT_CHOICE_PROMPT = """
   Provide the users with three choice 1. Apple Pay 2. Google Pay, 3. Credit Card on file, wait for the users to make the choice. If user had made a choice previously ask if user would like to use the same.
 """

@@ -1,0 +1,13 @@
+{
+    "state": {
+        "origin": "",
+        "destination": "",
+        "start_date": "",
+        "end_date": "",
+        "outbound_flight_selection": "",
+        "outbound_seat_number": "",
+        "return_flight_selection": "",
+        "return_seat_number": "",
+        "_time": ""
+    }
+}

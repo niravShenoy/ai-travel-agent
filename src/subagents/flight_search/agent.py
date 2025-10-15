@@ -18,6 +18,8 @@ flight_search_agent = Agent(
                         Given departure airport, arrival airport and flight date, lists available flights matching the criteria.
                         """,
             instruction=prompt.FLIGHT_SEARCH_PROMPT,
+            output_schema = types.FlightSelection,
+            output_key="flight",
             generate_content_config=types.json_response_config,
         )
 
@@ -28,6 +30,8 @@ flight_seat_selection_agent = Agent(
                         Performs seat selection of flight based on the users inputs
                         """,
             instruction=prompt.FLIGHT_SEARCH_PROMPT,
+            output_schema = types.SeatSelection,
+            output_key="seat",
             generate_content_config=types.json_response_config,
         )
 

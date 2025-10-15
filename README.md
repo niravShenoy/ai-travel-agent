@@ -1,60 +1,137 @@
-﻿# AI Travel Agent
+﻿## AI Travel Agent
 
-Project managed with uv.
+End-to-end flight booking experience powered by a multi-agent system built on Google ADK. A hierarchical agent structure with a root agent that orchestrates the workflow while specialized subagents handle distinct parts of the journey:
 
-## Overview
+- Flight and seat selection
+- Booking confirmation and payment
 
-This project is a multi-agent conversational AI system for an airline. It uses a team of agents built with Google's Agent Development Kit (ADK) to collaborate and accomplish end-to-end travel tasks. The system can:
+The agents collaborate to keep context across steps, call tools when needed, and deliver a smooth conversational booking flow.
 
-- Search live flight schedules
-- Book flights
-- Monitor live flight status
-- Manage bookings
+## Architecture and Agents
 
-Agents coordinate via a root agent to plan, route, and use tools or services, providing accurate and concise responses to users.
+- Root Orchestrator Agent (`src/agent.py`)
+  - Coordinates the entire booking journey end-to-end
+  - Maintains user context and routes tasks to the appropriate subagent
 
-## Setup
+- Flight Search & Seat Selection Agent (`src/subagents/flight_search/agent.py`)
+  - Gathers flight preferences (origin, destination, dates, seats)
+  - Helps the user compare options and select flights and seats
 
-1. Create venv: uv venv
-2. Activate: .\.venv\Scripts\Activate.ps1 (PowerShell)
-3. Sync deps: uv sync
+- Booking Confirmation & Payment Agent (`src/subagents/flight_booking/agent.py`)
+  - Confirms traveler details and selected itinerary
+  - Handles booking confirmation steps and payment flow
+  - Finalizes the reservation and provides the itinerary
 
-If uv is not installed, install it first:
+Shared components:
+
+- Prompts per agent in `src/prompt.py` and subagent prompt files
+- Conversation context variables and state in `src/tools/memory.py` defined by `src/state/default_state.json`
+- Common types/constants in `src/shared_libraries/`
+
+## Prerequisites
+
+- Python >= 3.12
+- uv (Python package manager)
+- Google ADK (Agent Development Kit)
+
+Install uv if needed:
 
 ```bash
 pip install uv
 ```
 
-## Dependencies
+Install Google ADK if needed:
 
-- crewai
-- langchain
-- langchain-huggingface
-- requests
-- python-dotenv
-- fastapi
-- google-adk
-- google-genai
-- asyncio
-- mlflow
-- uvicorn
-- streamlit
+```bash
+pip install google-adk
+```
 
-## Project Structure
+## Setup and Installation (using uv)
 
-High-level layout (excluding the `notebooks` directory):
+1) Clone the repository
+
+```bash
+git clone <your-repo-url>
+cd ai-travel-agent
+```
+
+2) Create a virtual environment with uv
+
+```bash
+uv venv
+```
+
+3) Activate the environment
+
+PowerShell (Windows):
+
+```bash
+.\.venv\Scripts\Activate.ps1
+```
+
+bash (macOS/Linux):
+
+```bash
+source .venv/bin/activate
+```
+
+4) Sync and install dependencies
+
+```bash
+uv sync
+```
+
+This will install the dependencies from `pyproject.toml`, including:
+
+- google-adk, google-genai
+- fastapi, uvicorn
+- requests, python-dotenv, asyncio,
+
+## Running with Google ADK
+
+From the project root, you can launch the agent using ADK:
+
+```bash
+adk run src
+```
+
+Or run the web interface:
+
+```bash
+adk web
+```
+
+Both commands will use the agents and tools defined under `src/`.
+
+## Folder Structure
 
 ```
-.
-├─ api/                  # Backend/API services (e.g., FastAPI endpoints)
-├─ src/
-│  ├─ agents/
-│  │  ├─ agent.py       # Root agent factory using Google's ADK
-│  │  └─ subagents/     # Specialized sub-agents (routing, booking, status, etc.)
-│  └─ tools/            # Tool implementations used by agents
-├─ ui/                   # Frontend or app UI (e.g., Streamlit)              # MLflow runs and artifacts
+ai-travel-agent/
 ├─ docker-compose.yml
 ├─ Dockerfile
-├─ pyproject.toml        # Project metadata and dependencies
-└─ uv.lock               # uv lockfile
+├─ pyproject.toml
+├─ uv.lock
+├─ README.md
+└─ src/
+   ├─ __init__.py
+   ├─ agent.py                         # Root orchestrator agent (ADK)
+   ├─ prompt.py                        # Shared/root prompt scaffolding
+   ├─ shared_libraries/
+   │  ├─ __init__.py
+   │  ├─ constants.py                  # Project-wide constants
+   │  └─ types.py                      # Shared types and dataclasses
+   ├─ state/
+   │  └─ default_state.json            # Default conversation/session state
+   ├─ subagents/
+   │  ├─ flight_search/
+   │  │  ├─ __init__.py
+   │  │  ├─ agent.py                   # Flight & seat selection
+   │  │  └─ prompt.py
+   │  └─ flight_booking/
+   │     ├─ __init__.py
+   │     ├─ agent.py                   # Confirmation & payment
+   │     └─ prompt.py
+   └─ tools/
+      ├─ get_flight_details.py         # Tool to fetch flight options/details
+      └─ memory.py                     # Conversation memory utilities
 ```

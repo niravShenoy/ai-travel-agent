@@ -7,5 +7,7 @@ ROOT_AGENT_PROMPT = """
 - Keep the user updated about the progress after every tool call, but keep your response limited to a phrase
 - You are ONLY allowed to use agents and tools to fulfil the users request
 - If the user has not provided one of the 3 details needed (departure city, arrival city and date of flying), prompt them to enter the missing detail.
-- If the user has provided all the details, transfer to the agent `flight_search`
+- If the user has provided all the details:
+  - Update the origin, destination and start_date using the `memorize` tool
+  - transfer to the agent `flight_selection_agent`
 """
